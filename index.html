@@ -470,7 +470,7 @@ function viewModel(model){
     '<div class="dt"><div><div class="big"><img src="'+g.img+'" alt="'+esc(model)+'"></div>'+
     '<p style="font-size:12px;color:var(--muted);margin-top:10px">'+esc(t('s_page'))+' P'+g.pg+' · 2027 catalogue</p>'+
     '<div class="mvideo"><video controls preload="metadata" playsinline onerror="this.parentNode.style.display=\'none\'"><source src="videos/'+mvSlug(model)+'.mp4" type="video/mp4"></video>'+
-    '<div class="mvcap">Product showcase · '+esc(model)+' · 22s · angles, features &amp; applications</div></div></div>'+
+    '<div class="mvcap">Product showcase · '+esc(model)+' · 36s · AI orbit · details, functions &amp; applications</div></div></div>'+
     '<div><div class="badge" style="display:inline-block;margin-bottom:10px">Series '+s.no+' · '+esc(s.en)+'</div>'+
     '<h2>'+esc(model)+'</h2><p class="sub">'+esc(s.sub)+'</p>'+
     '<table class="spec"><tr><th>'+esc(t('s_series'))+'</th><td>'+esc(s.en)+'</td></tr>'+
@@ -491,7 +491,7 @@ function viewAbout(){
   function fimg(k){for(var i=0;i<FACTORY.length;i++)if(FACTORY[i].k===k)return FACTORY[i].src;return '';}
   function fcap(k){for(var i=0;i<FACTORY.length;i++)if(FACTORY[i].k===k)return FACTORY[i].cap;return '';}
   var gal=['ies','sphere','optical','workshop','aging','oqc'].map(function(k){
-    return '<figure><div class="ph"><img loading="lazy" src="'+fimg(k)+'" alt="'+esc(fcap(k))+'"></div><figcaption>'+esc(fcap(k))+'</figcaption></figure>';
+    return '<figure><div class="ph"><img loading="eager" src="'+fimg(k)+'" alt="'+esc(fcap(k))+'"></div><figcaption>'+esc(fcap(k))+'</figcaption></figure>';
   }).join('');
   var steps=['CNC machining','Die casting','Laser engraving','Surface treatment','SMT patch','Final assembly','Aging test','OQC inspection']
     .map(function(x,i){return '<div class="fstep"><b>STEP '+(i+1)+'</b>'+x+'</div>';}).join('');
@@ -501,6 +501,10 @@ function viewAbout(){
     .map(function(x){return '<div class="fstat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
   return '<section class="blk"><div class="wrap"><div class="crumbs"><a href="#/">'+esc(t('nav_home'))+'</a> / <span>'+esc(t('nav_factory'))+'</span></div>'+
     '<div class="head"><h2>'+esc(t('a_t'))+'</h2><p>'+esc(t('a_s'))+'</p></div>'+
+    '<div style="margin:6px 0 26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.35)">'+
+      '<video controls preload="metadata" playsinline poster="'+fimg('building')+'" style="width:100%;display:block" src="videos/factory.mp4"></video>'+
+      '<div style="padding:11px 16px;color:var(--muted);font-size:13px">Karylite factory &amp; quality tour · Dongguan plant · real photos from the 2027 catalogue</div>'+
+    '</div>'+
     '<div class="fhero">'+
       '<div class="fphoto"><img src="'+fimg('building')+'" alt="Karylite factory building"></div>'+
       '<div>'+

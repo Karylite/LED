@@ -188,6 +188,8 @@ footer a:hover{color:var(--accent)}
 .dspec2{margin-top:18px}
 .dnote{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.7;border-left:3px solid var(--accent);padding-left:12px}
 @media(max-width:640px){.dfeat{grid-template-columns:1fr}.dgal{grid-template-columns:1fr 1fr}.drich h3{font-size:17px}}
+
+.dsection{margin:14px 0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);overflow:hidden}.dsection>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:12px}.dsection>summary::-webkit-details-marker{display:none}.dsection>summary:after{content:'+';font-size:22px;line-height:1;color:var(--accent);transition:transform .2s}.dsection[open]>summary:after{content:'−'}.dsection-body{padding:0 18px 18px;border-top:1px solid var(--line)}.dsection-body p{color:#c8d3dc;line-height:1.75;margin-top:14px}.dfeatgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.dfeat{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.025)}.dfeat b{display:block;color:#fff;margin-bottom:7px;font-size:14px}.dfeat p{margin:0!important;font-size:13.5px;color:#b8c5d0;line-height:1.65}.dapps{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.dapps span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#d7e0e8;font-size:13px;background:rgba(240,166,60,.07)}.faq-list{display:grid;gap:10px;margin-top:14px}.faq-item{border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.16);padding:0 14px}.faq-item summary{cursor:pointer;padding:13px 0;font-weight:650;color:#fff}.faq-item div{padding:0 0 14px;color:#b8c5d0;line-height:1.7}@media(max-width:700px){.dfeatgrid{grid-template-columns:1fr}.dsection>summary{font-size:15px}}
 </style>
 </head>
 <body>
@@ -299,127 +301,36 @@ function imgSrc(v){if(!v)return '';if(String(v).indexOf('@IMG:')===0){return (wi
   GROUPS.forEach(function(g){if(typeof g.img==='string'&&g.img.indexOf('@IMG:')===0)g.img=NEWIMG[g.img.slice(5)]||'';});
   Object.keys(DETAIL).forEach(function(k){var d=DETAIL[k];if(d.gallery)d.gallery=d.gallery.map(function(x){return [imgSrc('@IMG:'+x[0]),x[1]];});});
 })();
+
+function productDetailData(model){
+  var gi=gidxOf(model); if(gi<0) return null;
+  var g=GROUPS[gi], se=S(g.s), base=DETAIL[model]||{};
+  var ip=g.ip||'On request'; var mount=g.mount||'On request'; var ctrl=g.ctrl||'On request';
+  var title=base.title||(model+' '+se.en);
+  var intro=base.intro||(model+' is a '+se.en.toLowerCase()+' solution designed for professional outdoor and commercial lighting projects, combining practical installation, controlled light distribution and durable construction for daily operation.');
+  var features=base.features&&base.features.length?base.features:[
+    ['Series-oriented design','Engineered for '+se.en.toLowerCase()+' applications, with installation and maintenance convenience considered in the housing and mounting structure.'],
+    ['Application-ready optics','The optical design is intended to provide controlled illumination for the target area and reduce unnecessary spill light.'],
+    ['Durable construction','Sealed housing and corrosion-resistant finishing support outdoor use; final protection rating should be confirmed against the selected configuration.'],
+    ['Flexible control options','Control and dimming compatibility is shown as '+ctrl+'; confirm driver, protocol and wiring before order.'],
+    ['Project support','Karylite can provide product selection, photometric information, installation guidance, OEM labeling and export documentation according to project requirements.']
+  ];
+  var apps=base.apps&&base.apps.length?base.apps:['Landscape and architectural lighting','Walkways, courtyards and public spaces','Commercial and industrial facilities','Hospitality, retail and outdoor projects'];
+  var specs=base.specs&&base.specs.length?base.specs:[['Model',model],['Series',se.en],['Protection rating',ip],['Mounting',mount],['Control / driver',ctrl],['Catalogue page',g.pg?('P'+g.pg):'New range'],['Electrical data','Confirm by selected SKU, driver and order configuration'],['Certification','Available according to destination market and requested documentation']];
+  var faq=base.faq&&base.faq.length?base.faq:[['Can I order a custom color temperature, beam angle or control system?','Yes. Color temperature, beam angle, driver, dimming protocol, cable length and labeling can be discussed for project-specific requirements. Final specifications are confirmed in the proforma and datasheet.'],['What is the recommended installation method?','The recommended mounting method is '+mount+'. Please follow the installation drawing and local electrical regulations. For underground or wet locations, use suitable waterproof connectors and sealing materials.'],['Can I request the datasheet, IES file and test reports?','Yes. Send the model, destination country and required documents. Karylite can provide available datasheets, photometric files and compliance documents; certificate numbers and test reports are supplied according to the actual ordered configuration.'],['What is the lead time and MOQ?','Lead time and MOQ depend on quantity, customization, packaging and production schedule. Contact sales with the target quantity and delivery port for a current quotation.']];
+  return {title:title,intro:intro,features:features,apps:apps,specs:specs,faq:faq,gallery:base.gallery||[],note:base.note||'Typical configuration shown for reference. Final electrical, photometric, certification and packaging data are confirmed per order.'};
+}
 function detailBlock(model){
-  var d=DETAIL[model]; if(!d) return '';
-  var feats=(d.features||[]).map(function(f){var t=Array.isArray(f)?f[0]:'',b=Array.isArray(f)?f[1]:f;return '<div>'+(t?'<b>'+esc(t)+'</b>':'')+esc(b)+'</div>';}).join('');
+  var d=productDetailData(model); if(!d) return '';
+  var feats=(d.features||[]).map(function(f){var t=Array.isArray(f)?f[0]:'',b=Array.isArray(f)?f[1]:f;return '<div class="dfeat"><b>'+esc(t)+'</b><p>'+esc(b)+'</p></div>';}).join('');
   var apps=(d.apps||[]).map(function(a){return '<span>'+esc(a)+'</span>';}).join('');
   var gal=(d.gallery||[]).map(function(g){return '<figure><img loading="lazy" src="'+g[0]+'" alt="'+esc(g[1])+'"><figcaption>'+esc(g[1])+'</figcaption></figure>';}).join('');
   var specs=(d.specs||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');
-  return '<div class="drich"><h3>'+esc(d.title||model)+'</h3><p class="lead">'+esc(d.intro)+'</p>'+
-    (feats?'<div class="dfeat">'+feats+'</div>':'')+
-    (apps?'<h3 class="dh">Applications</h3><div class="dapps">'+apps+'</div>':'')+
-    (specs?'<table class="spec dspec2">'+specs+'</table>':'')+
-    (gal?'<h3 class="dh">Gallery</h3><div class="dgal">'+gal+'</div>':'')+
-    '<p class="dnote">'+esc(d.note)+'</p></div>';
+  var faq=(d.faq||[]).map(function(f,i){return '<details class="faq-item"'+(i===0?' open':'')+'><summary>'+esc(Array.isArray(f)?f[0]:f)+'</summary><div>'+esc(Array.isArray(f)?f[1]:'')+'</div></details>';}).join('');
+  function sec(id,title,inner){return '<details class="dsection" id="'+id+'" open><summary>'+esc(title)+'</summary><div class="dsection-body">'+inner+'</div></details>';}
+  return '<div class="drich">'+sec('overview','Product overview','<p>'+esc(d.intro)+'</p>')+sec('features','Features & selling points','<div class="dfeatgrid">'+feats+'</div>')+sec('applications','Application scenarios','<div class="dapps">'+apps+'</div>')+sec('specifications','Specifications','<table class="spec">'+specs+'</table><p class="dnote">'+esc(d.note)+'</p>')+(gal?sec('gallery','Gallery','<div class="dgal">'+gal+'</div>'):'')+sec('faq','FAQ','<div class="faq-list">'+faq+'</div>')+'</div>';
 }
 
-/* ============ I18N ============ */
-var T={
-en:{nav_home:"Home",nav_products:"Products",nav_factory:"Factory",nav_contact:"Contact",cta_quote:"Get a quote",
- hero_k:"Outdoor lighting · Dongguan · since 2019",hero_t:"Light built to <em>last</em> outside.",hero_r:"Light built to last outside.",
- hero_s:"{n} catalogue models across {f} families — recessed, inground, spot, underwater, linear, downlight, garden solar and tri-proof. Cast in-house, tested in-house.",
- cta_explore:"Browse catalogue",
- t1:"Years casting",t2:"m² plant",t3:"Max IP",t4:"Catalogue models",
- sec_series:"{f} families",sec_series_s:"Open any family to page through its catalogue models — every model has its own photo and spec sheet.",
- sec_why:"Why buyers stay",sec_why_s:"Vertically integrated from CNC to ageing test, so the spec sheet matches what ships.",
- w1:"In-house tooling",w1d:"CNC, die casting and laser engraving on site.",w2:"Ageing line",w2d:"Automatic ageing and SMT patch before packing.",
- w3:"Testing centre",w3d:"Integrating sphere, IES files and photometric reports.",w4:"IP discipline",w4d:"Gasket, potting and cable entry per IP target.",
- h_prod:"Catalogue",h_prod_s:"{f} families, {g} model groups, {n} models — page by page.",
- page:"Page",of:"of",prev:"Prev",next:"Next",first:"First",all:"All series",
- models:"models",model:"model",spec:"Specification",s_series:"Family",s_ip:"IP rating",s_mount:"Installation",
- s_page:"Catalogue page",s_ctrl:"Control options",note:"Full datasheet, IES file and MOQ on request — quotes include sea freight options.",
- inquire:"Ask about this model",view:"Details",back:"Back to family",same:"Same group",
- c_t:"Talk to the factory",c_intro:"Send the model, quantity and destination port — we reply within one working day.",
- a_t:"Built in one park",a_s:"2,000 m² under one roof: CNC, die casting, SMT, assembly, ageing, photometry.",
- f_about:"Dongguan Karylite Technology Co., Ltd — outdoor luminaires designed, cast, assembled and tested in our own 2,000 m² plant since 2019.",
- f_cat:"Catalogue",f_contact:"Contact",f_addr:"2nd Floor, Building 11, Songshan Lake Innovation Park, Dongguan, China"},
-pt:{nav_home:"Início",nav_products:"Produtos",nav_factory:"Fábrica",nav_contact:"Contato",cta_quote:"Pedir cotação",
- hero_k:"Iluminação exterior · Dongguan · desde 2019",hero_t:"Luz feita para <em>durar</em> ao ar livre.",hero_r:"Luz feita para durar ao ar livre.",
- hero_s:"{n} modelos em {f} famílias — embutidos, solo, projetores, subaquáticos, lineares, downlights, jardim solar e tri-proof. Fundidos e testados na fábrica.",
- cta_explore:"Ver catálogo",t1:"Anos de fundição",t2:"m² de fábrica",t3:"IP máximo",t4:"Modelos",
- sec_series:"{f} famílias",sec_series_s:"Abra qualquer família e navegue pelas páginas do catálogo — cada modelo tem foto e ficha.",
- sec_why:"Por que compram de nós",sec_why_s:"Integração vertical do CNC ao teste de envelhecimento.",
- w1:"Ferramentaria própria",w1d:"CNC, fundição e gravação a laser.",w2:"Linha de envelhecimento",w2d:"Envelhecimento automático e SMT antes da embalagem.",
- w3:"Centro de testes",w3d:"Esfera integradora, arquivos IES e relatórios.",w4:"Disciplina de IP",w4d:"Juntas e entrada de cabo por classe IP.",
- h_prod:"Catálogo",h_prod_s:"{f} famílias, {g} grupos, {n} modelos — página a página.",
- page:"Página",of:"de",prev:"Anterior",next:"Próxima",first:"Primeira",all:"Todas as séries",
- models:"modelos",model:"modelo",spec:"Especificação",s_series:"Família",s_ip:"Grau IP",s_mount:"Instalação",
- s_page:"Página do catálogo",s_ctrl:"Controle",note:"Datasheet, IES e MOQ sob consulta — cotação com opções de frete marítimo.",
- inquire:"Consultar modelo",view:"Detalhes",back:"Voltar à família",same:"Mesmo grupo",
- c_t:"Fale com a fábrica",c_intro:"Envie modelo, quantidade e porto de destino — respondemos em um dia útil.",
- a_t:"Tudo em um parque",a_s:"2.000 m² sob um teto: CNC, fundição, SMT, montagem, envelhecimento, fotometria.",
- f_about:"Dongguan Karylite Technology Co., Ltd — luminárias exteriores projetadas, fundidas, montadas e testadas na nossa fábrica de 2.000 m² desde 2019.",
- f_cat:"Catálogo",f_contact:"Contato",f_addr:"2º andar, Edifício 11, Songshan Lake Innovation Park, Dongguan, China"},
-es:{nav_home:"Inicio",nav_products:"Productos",nav_factory:"Fábrica",nav_contact:"Contacto",cta_quote:"Pedir cotización",
- hero_k:"Iluminación exterior · Dongguan · desde 2019",hero_t:"Luz hecha para <em>durar</em> afuera.",hero_r:"Luz hecha para durar afuera.",
- hero_s:"{n} modelos en {f} familias — empotrados, suelo, proyectores, sumergibles, lineales, downlights, jardín solar y tri-proof. Fundidos y probados en fábrica.",
- cta_explore:"Ver catálogo",t1:"Años fundiendo",t2:"m² de planta",t3:"IP máximo",t4:"Modelos",
- sec_series:"{f} familias",sec_series_s:"Abra cualquier familia y recorra su catálogo — cada modelo con foto y ficha.",
- sec_why:"Por qué nos compran",sec_why_s:"Integración vertical del CNC al ensayo de envejecimiento.",
- w1:"Utillaje propio",w1d:"CNC, fundición y grabado láser.",w2:"Línea de envejecimiento",w2d:"Envejecido automático y SMT antes de empacar.",
- w3:"Centro de ensayos",w3d:"Esfera integradora, archivos IES e informes.",w4:"Disciplina IP",w4d:"Juntas y prensaestopas por clase IP.",
- h_prod:"Catálogo",h_prod_s:"{f} familias, {g} grupos, {n} modelos — página a página.",
- page:"Página",of:"de",prev:"Anterior",next:"Siguiente",first:"Primera",all:"Todas las series",
- models:"modelos",model:"modelo",spec:"Especificación",s_series:"Familia",s_ip:"Grado IP",s_mount:"Instalación",
- s_page:"Página del catálogo",s_ctrl:"Control",note:"Ficha técnica, IES y MOQ a solicitud — cotización con opciones de flete marítimo.",
- inquire:"Consultar modelo",view:"Detalles",back:"Volver a la familia",same:"Mismo grupo",
- c_t:"Hable con la fábrica",c_intro:"Envíe modelo, cantidad y puerto de destino — respondemos en un día hábil.",
- a_t:"Todo en un parque",a_s:"2.000 m² bajo un techo: CNC, fundición, SMT, montaje, envejecido, fotometría.",
- f_about:"Dongguan Karylite Technology Co., Ltd — luminarias exteriores diseñadas, fundidas, montadas y probadas en nuestra planta de 2.000 m² desde 2019.",
- f_cat:"Catálogo",f_contact:"Contacto",f_addr:"2ª planta, Edificio 11, Songshan Lake Innovation Park, Dongguan, China"},
-fr:{nav_home:"Accueil",nav_products:"Produits",nav_factory:"Usine",nav_contact:"Contact",cta_quote:"Demander un devis",
- hero_k:"Éclairage extérieur · Dongguan · depuis 2019",hero_t:"Une lumière faite pour <em>durer</em> dehors.",hero_r:"Une lumière faite pour durer dehors.",
- hero_s:"{n} modèles en {f} familles — encastrés, sol, projecteurs, submersibles, linéaires, downlights, jardin solaire et tri-proof. Coulés et testés à l'usine.",
- cta_explore:"Voir le catalogue",t1:"Ans de fonderie",t2:"m² d'usine",t3:"IP max",t4:"Modèles",
- sec_series:"{f} familles",sec_series_s:"Ouvrez une famille et parcourez son catalogue — chaque modèle a photo et fiche.",
- sec_why:"Pourquoi ils restent",sec_why_s:"Intégration verticale du CNC au test de vieillissement.",
- w1:"Outillage interne",w1d:"CNC, fonderie et gravure laser.",w2:"Ligne de vieillissement",w2d:"Vieillissement automatique et SMT avant emballage.",
- w3:"Centre d'essais",w3d:"Sphère intégrante, fichiers IES et rapports.",w4:"Discipline IP",w4d:"Joints et presse-étoupes par indice IP.",
- h_prod:"Catalogue",h_prod_s:"{f} familles, {g} groupes, {n} modèles — page après page.",
- page:"Page",of:"sur",prev:"Précédent",next:"Suivant",first:"Première",all:"Toutes les séries",
- models:"modèles",model:"modèle",spec:"Spécification",s_series:"Famille",s_ip:"Indice IP",s_mount:"Pose",
- s_page:"Page catalogue",s_ctrl:"Pilotage",note:"Fiche technique, IES et MOQ sur demande — devis avec options de fret maritime.",
- inquire:"Demander ce modèle",view:"Détails",back:"Retour à la famille",same:"Même groupe",
- c_t:"Parler à l'usine",c_intro:"Indiquez modèle, quantité et port — réponse sous un jour ouvré.",
- a_t:"Tout sur un site",a_s:"2 000 m² sous un toit : CNC, fonderie, SMT, assemblage, vieillissement, photométrie.",
- f_about:"Dongguan Karylite Technology Co., Ltd — luminaires extérieurs conçus, coulés, assemblés et testés dans notre usine de 2 000 m² depuis 2019.",
- f_cat:"Catalogue",f_contact:"Contact",f_addr:"2e étage, Bâtiment 11, Songshan Lake Innovation Park, Dongguan, Chine"},
-ru:{nav_home:"Главная",nav_products:"Продукция",nav_factory:"Завод",nav_contact:"Контакты",cta_quote:"Запросить цену",
- hero_k:"Наружное освещение · Дунгуань · с 2019",hero_t:"Свет, созданный <em>служить</em> на улице.",hero_r:"Свет, созданный служить на улице.",
- hero_s:"{n} моделей в {f} сериях — встраиваемые, грунтовые, прожекторы, подводные, линейные, даунлайты, садовые солнечные и tri-proof. Литьё и испытания на своём заводе.",
- cta_explore:"Смотреть каталог",t1:"Лет литья",t2:"м² производство",t3:"Макс. IP",t4:"Моделей",
- sec_series:"{f} серий",sec_series_s:"Откройте серию и листайте страницы каталога — у каждой модели фото и характеристики.",
- sec_why:"Почему с нами работают",sec_why_s:"Полный цикл от ЧПУ до испытаний на старение.",
- w1:"Своя оснастка",w1d:"ЧПУ, литьё и лазерная гравировка.",w2:"Линия старения",w2d:"Автоматическое старение и SMT до упаковки.",
- w3:"Испытательный центр",w3d:"Фотометрическая сфера, IES и протоколы.",w4:"Контроль IP",w4d:"Прокладки и ввод кабеля под каждый IP.",
- h_prod:"Каталог",h_prod_s:"{f} серий, {g} групп, {n} моделей — страница за страницей.",
- page:"Страница",of:"из",prev:"Назад",next:"Вперёд",first:"Первая",all:"Все серии",
- models:"моделей",model:"модель",spec:"Характеристики",s_series:"Серия",s_ip:"Класс IP",s_mount:"Монтаж",
- s_page:"Страница каталога",s_ctrl:"Управление",note:"Datasheet, IES и MOQ по запросу — в предложении варианты морской доставки.",
- inquire:"Запросить модель",view:"Подробнее",back:"К серии",same:"Та же группа",
- c_t:"Связаться с заводом",c_intro:"Укажите модель, количество и порт — ответим в течение рабочего дня.",
- a_t:"Всё на одной площадке",a_s:"2 000 м² под одной крышей: ЧПУ, литьё, SMT, сборка, старение, фотометрия.",
- f_about:"Dongguan Karylite Technology Co., Ltd — наружные светильники, спроектированы, отлиты, собраны и испытаны на заводе 2 000 м² с 2019 года.",
- f_cat:"Каталог",f_contact:"Контакты",f_addr:"2 этаж, корпус 11, Songshan Lake Innovation Park, Дунгуань, Китай"},
-ar:{nav_home:"الرئيسية",nav_products:"المنتجات",nav_factory:"المصنع",nav_contact:"اتصل بنا",cta_quote:"طلب عرض سعر",
- hero_k:"إضاءة خارجية · دونغقوان · منذ 2019",hero_t:"ضوء صُمم <em>ليدوم</em> في الخارج.",hero_r:"ضوء صُمم ليدوم في الخارج.",
- hero_s:"{n} موديلاً في {f} عائلات — مدمجة، أرضية، كاشفات، تحت الماء، خطية، سقفية، حدائق شمسية وثلاثية الوقاية.",
- cta_explore:"تصفح الكتالوج",t1:"سنوات الصب",t2:"م² المصنع",t3:"أعلى IP",t4:"موديلات",
- sec_series:"{f} عائلات",sec_series_s:"افتح أي عائلة وتنقّل في صفحات كتالوجها — لكل موديل صورة ومواصفات.",
- sec_why:"لماذا يستمر عملاؤنا",sec_why_s:"تكامل كامل من CNC إلى اختبار التعتيق.",
- w1:"قوالب داخلية",w1d:"CNC والصب والحفر بالليزر.",w2:"خط تعتيق",w2d:"تعتيق آلي وSMT قبل التغليف.",
- w3:"مركز اختبار",w3d:"كرة ضوئية وملفات IES وتقارير.",w4:"انضباط IP",w4d:"حشوات ومدخل كابل لكل تصنيف.",
- h_prod:"الكتالوج",h_prod_s:"{f} عائلات، {g} مجموعة، {n} موديلاً — صفحة بصفحة.",
- page:"صفحة",of:"من",prev:"السابق",next:"التالي",first:"الأولى",all:"كل العائلات",
- models:"موديل",model:"موديل",spec:"المواصفات",s_series:"العائلة",s_ip:"تصنيف IP",s_mount:"التركيب",
- s_page:"صفحة الكتالوج",s_ctrl:"التحكم",note:"صحيفة بيانات وIES وMOQ عند الطلب — العرض يشمل الشحن البحري.",
- inquire:"اسأل عن الموديل",view:"التفاصيل",back:"رجوع للعائلة",same:"نفس المجموعة",
- c_t:"تحدث مع المصنع",c_intro:"أرسل الموديل والكمية وميناء الوصول — نرد خلال يوم عمل.",
- a_t:"كل شيء في مجمع واحد",a_s:"2,000 م² تحت سقف واحد: CNC، صب، SMT، تجميع، تعتيق، فوتومتري.",
- f_about:"Dongguan Karylite Technology Co., Ltd — وحدات إضاءة خارجية مصممة ومصبوبة ومجمعة ومختبرة في مصنعنا 2,000 م² منذ 2019.",
- f_cat:"الكتالوج",f_contact:"اتصال",f_addr:"الطابق الثاني، مبنى 11، Songshan Lake Innovation Park، دونغقوان، الصين"}
-};
-var lang=(function(){try{return localStorage.getItem('krl_lang')||'en'}catch(e){return 'en'}})();
 function t(k){var d=T[lang]||T.en;var s=d[k]!==undefined?d[k]:(T.en[k]||k);return String(s).replace(/\{n\}/g,PRODUCTS.length).replace(/\{g\}/g,GROUPS.length).replace(/\{f\}/g,SERIES.length);}
 function applyLang(){
   document.documentElement.lang=lang;

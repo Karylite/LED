@@ -159,6 +159,20 @@ Key facts
 - [HB-001-50W Industrial & Highbay](https://krlite.com/products/hb-001-50w.html): Yellow industrial explosion-proof style LED fixture with mounting bracket, SMD3030 chips and 20 kV surge protection. Rated from a supplied customer specification sheet: 50 W, 6600 lm, 5000 K, IP66, AC100–265 V.
 - [UFO-9820-50W Industrial & Highbay](https://krlite.com/products/ufo-9820-50w.html): Black UFO highbay with aluminium+PC body, 120° beam and hook/bracket mounting. Reference sheet: 50 W, 8000 lm, 5000 K, CRI > 70, IP65, for warehouses, workshops and logistics halls.
 
+## Application guides
+- [Step & stair lighting](https://krlite.com/applications/step-stair-lighting.html): Steps, ramps and level changes are where outdoor lighting matters most: a step that is not clearly read at night is a fall risk, and glare into the ey
+- [Landscape & tree uplighting](https://krlite.com/applications/landscape-uplighting.html): Uplighting a tree, a wall or a sign is a question of beam angle and glare control, not wattage. A narrow beam grazing the trunk reads the canopy; a wi
+- [Pool & fountain lighting](https://krlite.com/applications/pool-fountain-lighting.html): Underwater lighting fails for one reason: water gets in. Everything else — colour, beam, control — follows from a housing that keeps the driver and th
+- [Facade & wall lighting](https://krlite.com/applications/facade-wall-lighting.html): A facade reads at night from three tools: grazing light that reveals texture, wash light that flattens and brightens, and accent light that picks out 
+- [Driveway & pathway lighting](https://krlite.com/applications/driveway-pathway-lighting.html): Path lighting is a safety and wayfinding job: enough light on the walking surface, almost none in the eye, and no cable trench where it can be avoided
+- [Garden & courtyard lighting](https://krlite.com/applications/garden-courtyard-lighting.html): A courtyard needs layers, not a single bright source: low path light for wayfinding, mid-height post or wall light for the seating area, and a couple 
+- [Industrial & highbay](https://krlite.com/applications/industrial-highbay-lighting.html): Highbay specification is driven by mounting height, ambient temperature and, in hazardous areas, by the certification the site requires — not by the w
+- [Warehouse & tri-proof](https://krlite.com/applications/warehouse-triproof-lighting.html): In a warehouse the fitting has to survive dust, moisture, cleaning and impact — and it has to be serviceable from a scissor lift without shutting the 
+- [Construction site lighting](https://krlite.com/applications/construction-site-lighting.html): Task lighting on a site is a logistics problem: it has to arrive, set up in a minute without a cable run, survive being knocked over, and run a full s
+- [Hotel & resort](https://krlite.com/applications/hotel-resort-lighting.html): A resort is specified as one lighting scheme: arrival, facade, gardens, pool deck, steps and interior scenes should share colour temperature, control 
+- [Commercial & public space](https://krlite.com/applications/commercial-public-lighting.html): Public and commercial interiors need three things at once: a maintained light level, a control layer that can be scheduled and reported, and emergency
+- [DALI & lighting control](https://krlite.com/applications/dali-lighting-control.html): Control is where an outdoor lighting project is either easy or painful to run: one protocol, one bus, one set of scenes, and an emergency layer that i
+
 ## Other
 - [Full catalogue index](https://krlite.com/products/)
 - [Full catalogue reference (llms-full.txt)](https://krlite.com/llms-full.txt)

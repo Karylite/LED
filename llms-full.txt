@@ -168,8 +168,8 @@ A60 E27 LED bulbs, dimmable versions and custom OEM color-box packaging.
 
 ## Industrial & Highbay (2 models) — https://krlite.com/series/industrial.html
 Explosion-proof and UFO highbay luminaires for factories, warehouses and harsh sites.
-- HB-001-50W — Yellow industrial explosion-proof style LED fixture with mounting bracket, SMD3030 chips and 20 kV surge protection. Rated from a supplied customer specification sheet: 50 W, 6600 lm, 5000 K, IP66, AC100–265 V. [IP66; Bracket / wall mount; AC100–265 V · 50/60 Hz] https://krlite.com/products/hb-001-50w.html
-- UFO-9820-50W — Black UFO highbay with aluminium+PC body, 120° beam and hook/bracket mounting. Reference sheet: 50 W, 8000 lm, 5000 K, CRI > 70, IP65, for warehouses, workshops and logistics halls. [IP65 (typ.); Hook / bracket; AC100–265 V · 50/60 Hz] https://krlite.com/products/ufo-9820-50w.html
+- HB-001-50W — Yellow industrial explosion-proof style LED fixture with mounting bracket, SMD3030 chips and 20 kV surge protection. Specified at 50 W, 6600 lm, 5000 K, IP66, AC100–265 V. [IP66; Bracket / wall mount; AC100–265 V · 50/60 Hz] https://krlite.com/products/hb-001-50w.html
+- UFO-9820-50W — Black UFO highbay with aluminium+PC body, 120° beam and hook/bracket mounting. Specified at 50 W, 8000 lm, 5000 K, CRI > 70, IP65, for warehouses, workshops and logistics halls. [IP65 (typ.); Hook / bracket; AC100–265 V · 50/60 Hz] https://krlite.com/products/ufo-9820-50w.html
 
 ## Company FAQ
 

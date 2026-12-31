@@ -156,8 +156,8 @@ Key facts
 - [GDL-DOME Garden & Solar](https://krlite.com/products/gdl-dome.html): Round surface-mounted bulkhead with grey finned housing and opal dome diffuser, supplied with quick-connect cable. Suited to walls, ceilings, corridors and garden entrances.
 - [BULB-A60-9W LED Bulbs & Lamp](https://krlite.com/products/bulb-a60-9w.html): Classic A60 LED bulb with aluminium+PC housing, E27 screw base and warm 3000 K light. Karylite export color boxes and cartons, with custom OEM artwork available, 100 pcs per carton.
 - [BULB-A60-DIM LED Bulbs & Lamp](https://krlite.com/products/bulb-a60-dim.html): Dimmable A60 E27 bulb tested on a universal 110/220 V trailing-edge LED dimmer bench for smooth brightness control without flicker. Ideal for hotels, restaurants and residential projects.
-- [HB-001-50W Industrial & Highbay](https://krlite.com/products/hb-001-50w.html): Yellow industrial explosion-proof style LED fixture with mounting bracket, SMD3030 chips and 20 kV surge protection. Rated from a supplied customer specification sheet: 50 W, 6600 lm, 5000 K, IP66, AC100–265 V.
-- [UFO-9820-50W Industrial & Highbay](https://krlite.com/products/ufo-9820-50w.html): Black UFO highbay with aluminium+PC body, 120° beam and hook/bracket mounting. Reference sheet: 50 W, 8000 lm, 5000 K, CRI > 70, IP65, for warehouses, workshops and logistics halls.
+- [HB-001-50W Industrial & Highbay](https://krlite.com/products/hb-001-50w.html): Yellow industrial explosion-proof style LED fixture with mounting bracket, SMD3030 chips and 20 kV surge protection. Specified at 50 W, 6600 lm, 5000 K, IP66, AC100–265 V.
+- [UFO-9820-50W Industrial & Highbay](https://krlite.com/products/ufo-9820-50w.html): Black UFO highbay with aluminium+PC body, 120° beam and hook/bracket mounting. Specified at 50 W, 8000 lm, 5000 K, CRI > 70, IP65, for warehouses, workshops and logistics halls.
 
 ## Application guides
 - [Step & stair lighting](https://krlite.com/applications/step-stair-lighting.html): Steps, ramps and level changes are where outdoor lighting matters most: a step that is not clearly read at night is a fall risk, and glare into the ey
